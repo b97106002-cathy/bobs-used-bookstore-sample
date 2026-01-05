@@ -1,0 +1,69 @@
+digraph "AWS Transform .NET SQL Server 架構圖" {
+	graph [fontcolor="#2D3436" fontname="Sans-Serif" fontsize=15 label="AWS Transform .NET SQL Server 架構圖" nodesep=0.60 pad=2.0 rankdir=LR ranksep=0.75 splines=ortho]
+	node [fixedsize=true fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 height=1.4 imagescale=true labelloc=b shape=box style=rounded width=1.4]
+	edge [color="#7B8894"]
+	a09fd2908255435dae9e2ca7fbef473c -> "0c7e9b51c79a4aebb1e6e98294611533" [dir=none fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	subgraph "cluster_On-Premises 現有環境" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="On-Premises 現有環境" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		a09fd2908255435dae9e2ca7fbef473c [label=".NET Application" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/general/traditional-server.png" shape=none]
+		"0c7e9b51c79a4aebb1e6e98294611533" [label="SQL Server" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/general/generic-database.png" shape=none]
+	}
+	subgraph "cluster_Migration Tools 遷移工具" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Migration Tools 遷移工具" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		d0da652f1e664475b487ffe95cb46e00 [label="Database Migration Service" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/migration/database-migration-service.png" shape=none]
+		"4a6180a9e1304f0ab9fdc784983a926c" [label="Server Migration Service" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/migration/server-migration-service.png" shape=none]
+		a39ff0a3bd6649a286494ab6d8bc2dfd [label="Application Discovery Service" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/migration/application-discovery-service.png" shape=none]
+	}
+	subgraph "cluster_AWS Target Environment 目標環境" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="AWS Target Environment 目標環境" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		subgraph "cluster_Compute 運算" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="Compute 運算" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"1c67c37d2e6c47e180b7a6f1d287dbda" [label="EC2 Instance" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/compute/ec2.png" shape=none]
+			"21ad53120f5d4e599e61ad614f323aba" [label="Elastic Beanstalk" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/compute/elastic-beanstalk.png" shape=none]
+			"3bf5cda5629041bdbd37b86e75681d40" [label="ECS Container" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/compute/elastic-container-service.png" shape=none]
+			b010e4b9f7254c15920a4a4af4398f00 [label="Lambda Function" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/compute/lambda.png" shape=none]
+		}
+		subgraph "cluster_Database 資料庫" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="Database 資料庫" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			ffef731590444d789eb681ee723ae081 [label="RDS SQL Server" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/database/rds-sql-server-instance.png" shape=none]
+			ae6453c7b4d14216b30117ccbb877a37 [label="Aurora PostgreSQL" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/database/aurora.png" shape=none]
+		}
+		subgraph "cluster_Storage & Backup 儲存與備份" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="Storage & Backup 儲存與備份" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"1492790800da4f5bb53282fefceb5272" [label="S3 Bucket" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/storage/simple-storage-service-s3.png" shape=none]
+			"5c1dae5dda954952a944ea8bddaa091f" [label="AWS Backup" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/storage/backup.png" shape=none]
+		}
+		subgraph "cluster_Monitoring & Management 監控管理" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="Monitoring & Management 監控管理" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"3c67b3738dfe4f8eb369e6776dd93ead" [label=CloudWatch height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/management/cloudwatch.png" shape=none]
+			"338aba7518dc4f6cbc64c6f58fad1ba2" [label="Systems Manager" height=1.9 image="/Users/laicathy/.cache/uv/archive-v0/k7MgOWcmXZd4sw44BKYtg/lib/python3.14/site-packages/resources/aws/management/systems-manager.png" shape=none]
+		}
+	}
+	a09fd2908255435dae9e2ca7fbef473c -> a39ff0a3bd6649a286494ab6d8bc2dfd [label=Discover dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	a09fd2908255435dae9e2ca7fbef473c -> "4a6180a9e1304f0ab9fdc784983a926c" [label="Migrate App" color=blue dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"0c7e9b51c79a4aebb1e6e98294611533" -> d0da652f1e664475b487ffe95cb46e00 [label="Migrate DB" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4a6180a9e1304f0ab9fdc784983a926c" -> "1c67c37d2e6c47e180b7a6f1d287dbda" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4a6180a9e1304f0ab9fdc784983a926c" -> "21ad53120f5d4e599e61ad614f323aba" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4a6180a9e1304f0ab9fdc784983a926c" -> "3bf5cda5629041bdbd37b86e75681d40" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4a6180a9e1304f0ab9fdc784983a926c" -> b010e4b9f7254c15920a4a4af4398f00 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	d0da652f1e664475b487ffe95cb46e00 -> ffef731590444d789eb681ee723ae081 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	d0da652f1e664475b487ffe95cb46e00 -> ae6453c7b4d14216b30117ccbb877a37 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1c67c37d2e6c47e180b7a6f1d287dbda" -> ffef731590444d789eb681ee723ae081 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"21ad53120f5d4e599e61ad614f323aba" -> ffef731590444d789eb681ee723ae081 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"3bf5cda5629041bdbd37b86e75681d40" -> ae6453c7b4d14216b30117ccbb877a37 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	b010e4b9f7254c15920a4a4af4398f00 -> ae6453c7b4d14216b30117ccbb877a37 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1c67c37d2e6c47e180b7a6f1d287dbda" -> "1492790800da4f5bb53282fefceb5272" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"21ad53120f5d4e599e61ad614f323aba" -> "1492790800da4f5bb53282fefceb5272" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"3bf5cda5629041bdbd37b86e75681d40" -> "1492790800da4f5bb53282fefceb5272" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	ffef731590444d789eb681ee723ae081 -> "5c1dae5dda954952a944ea8bddaa091f" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	ae6453c7b4d14216b30117ccbb877a37 -> "5c1dae5dda954952a944ea8bddaa091f" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1c67c37d2e6c47e180b7a6f1d287dbda" -> "3c67b3738dfe4f8eb369e6776dd93ead" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"21ad53120f5d4e599e61ad614f323aba" -> "3c67b3738dfe4f8eb369e6776dd93ead" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"3bf5cda5629041bdbd37b86e75681d40" -> "3c67b3738dfe4f8eb369e6776dd93ead" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	b010e4b9f7254c15920a4a4af4398f00 -> "3c67b3738dfe4f8eb369e6776dd93ead" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	ffef731590444d789eb681ee723ae081 -> "3c67b3738dfe4f8eb369e6776dd93ead" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	ae6453c7b4d14216b30117ccbb877a37 -> "3c67b3738dfe4f8eb369e6776dd93ead" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1c67c37d2e6c47e180b7a6f1d287dbda" -> "338aba7518dc4f6cbc64c6f58fad1ba2" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"21ad53120f5d4e599e61ad614f323aba" -> "338aba7518dc4f6cbc64c6f58fad1ba2" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"3bf5cda5629041bdbd37b86e75681d40" -> "338aba7518dc4f6cbc64c6f58fad1ba2" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+}
